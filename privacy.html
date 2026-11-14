@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+    <base href="/" />
+
+    <meta charset="UTF-8" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <!-- Zoom must stay allowed (WCAG 1.4.4): never add user-scalable=no or
+         maximum-scale=1. Flutter's full-page embedder replaces this tag at
+         startup with `width=device-width, initial-scale=1.0, maximum-scale=5.0`. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description, canonical and og:title/url/description are
+         rewritten per route by scripts/web_routes.dart (from the SEO strings
+         in lib/l10n/app_vi.arb) into index.html, deck-selection.html, … at
+         build time. Keep each of these tags on one line, as written. -->
+    <meta name="description" content="Nốkk thu thập dữ liệu gì, dùng để làm gì và quyền của bạn với dữ liệu của mình." />
+    <link rel="canonical" href="https://nokk.app/privacy" />
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nốkk" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://nokk.app/privacy" />
+    <meta property="og:title" content="Chính sách quyền riêng tư – Nốkk" />
+    <meta property="og:description" content="Nốkk thu thập dữ liệu gì, dùng để làm gì và quyền của bạn với dữ liệu của mình." />
+    <meta property="og:image" content="https://nokk.app/assets/assets/images/img_logo.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Logo Nốkk" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- What the app is, for search results. Home page only: the build drops
+         it from the other routes' files. Not run, so the CSP doesn't apply. -->
+    
+
+    <!--
+      Content Security Policy (via meta — works on any static host).
+      `'unsafe-inline'` is required for the inline boot script/styles that
+      render the loading screen before Flutter takes over. Frame-ancestors,
+      HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and
+      Permissions-Policy cannot be set via meta — those must be configured
+      on the hosting platform (see docs/WEB_SECURITY_HEADERS.md).
+      Third-party hosts: gstatic (CanvasKit, reCAPTCHA), googletagmanager +
+      google-analytics (firebase_analytics / gtag), static.cloudflareinsights
+      + cloudflareinsights (Cloudflare Web Analytics beacon), accounts.google
+      (Google Sign-In script/CSS/iframe), www.google.com/recaptcha (App Check
+      reCAPTCHA v3), admin.nokk.app (Socket.IO). Keep in sync with the
+      `nokk_web` deploy repo.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        worker-src 'self' blob:;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://accounts.google.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://www.google.com/recaptcha/;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com;
+        font-src 'self' data: https://fonts.gstatic.com;
+        img-src 'self' data: blob: https:;
+        connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firebaselogging.googleapis.com https://firebaseinstallations.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.gstatic.com https://fonts.gstatic.com https://admin.nokk.app wss://admin.nokk.app https://accounts.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com;
+        frame-src https://accounts.google.com https://*.firebaseapp.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self'
+      "
+    />
+
+    <!-- Performance Optimizations -->
+    <meta name="theme-color" content="#8B5CF6" />
+
+    <!-- Preconnect to the hosts every first visit waits on: the renderer
+         (CanvasKit/skwasm) and Firebase's JS SDK on www.gstatic.com, and the
+         anonymous sign-in. www.gstatic.com twice on purpose: the renderer's
+         .wasm is fetched with CORS, the Firebase SDK comes in plain <script>
+         tags, and the browser doesn't share one connection between the two.
+         The app's fonts are bundled (assets/fonts), so Google Fonts is only
+         a rare fallback: a DNS lookup is enough. -->
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.gstatic.com" />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://firebaselogging.googleapis.com" />
+    <link rel="dns-prefetch" href="https://firebase.googleapis.com" />
+
+    <!-- iOS meta tags & icons -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Nốkk" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3" />
+
+    <!-- Favicon (48 px: Google Search shows a multiple of 48) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=3" />
+
+    <title>Chính sách quyền riêng tư – Nốkk</title>
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="flutter_bootstrap.js" as="script" />
+
+    <!-- Firebase JS SDK is loaded by FlutterFire (`firebase_core_web`) at
+         runtime. Do NOT add manual <script src="…firebase-*-compat.js">
+         tags here — they conflict with FlutterFire's own (modular) loader
+         and can hang `Firebase.initializeApp()` waiting on a version that
+         never matches. -->
+
+    <style>
+      /* Modern Loading Screen Styles */
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        z-index: 9999;
+        transition:
+          opacity 0.5s ease-out,
+          transform 0.5s ease-out;
+      }
+
+      #loading.fade-out {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+      }
+
+      /* Animated particles background */
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(139, 92, 246, 0.6);
+        border-radius: 50%;
+        animation: float 3s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Logo container with glow effect */
+      .logo-container {
+        position: relative;
+        margin-bottom: 40px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+      }
+
+      .logo-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 140px;
+        height: 140px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.2);
+        }
+      }
+
+      /* Loading text */
+      .loading-text {
+        color: #8b5cf6;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        letter-spacing: 0.5px;
+        animation: fadeInOut 2s ease-in-out infinite;
+      }
+
+      @keyframes fadeInOut {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Progress bar container */
+      .progress-container {
+        width: 280px;
+        height: 6px;
+        background: rgba(139, 92, 246, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.3s ease-out;
+        box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        animation: shimmer 1.5s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      /* Loading percentage text */
+      .progress-text {
+        color: rgba(139, 92, 246, 0.8);
+        font-size: 14px;
+        margin-top: 15px;
+        font-weight: 500;
+      }
+
+      /* Static, crawlable description of the app (META-04). Visually hidden
+         but still exposed to crawlers and screen readers until Flutter's
+         first frame removes it. Not display:none. */
+      /* Indexable mirror of the current screen, written by the `seo` package
+         (lib/shared/seo/nokk_seo.dart). Same visually-hidden treatment. */
+      .visually-hidden,
+      body > div[flt-seo] {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .noscript-message,
+      .load-error {
+        color: #e9e5ff;
+        font-size: 15px;
+        line-height: 1.5;
+        text-align: center;
+        max-width: 320px;
+        margin-top: 24px;
+      }
+
+      .noscript-message {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10000;
+        width: calc(100% - 32px);
+      }
+
+      .load-error[hidden] {
+        display: none;
+      }
+
+      .load-error button {
+        margin-top: 12px;
+        padding: 10px 24px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Prevent FOUC (Flash of Unstyled Content) */
+      flutter-view {
+        opacity: 0;
+        transition: opacity 0.5s ease-in;
+      }
+
+      flutter-view.loaded {
+        opacity: 1;
+      }
+
+      /* Responsive design for mobile */
+      @media (max-width: 600px) {
+        .logo {
+          width: 100px;
+          height: 100px;
+        }
+
+        .logo-glow {
+          width: 120px;
+          height: 120px;
+        }
+
+        .loading-text {
+          font-size: 16px;
+        }
+
+        .progress-container {
+          width: 240px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript-message">
+        Nốkk cần JavaScript để chạy. Vui lòng bật JavaScript trong trình duyệt và tải lại trang.<br />
+        Nốkk needs JavaScript to run. Please enable JavaScript and reload the page.
+      </p>
+    </noscript>
+
+    <!-- Crawlable description (the app itself renders to a canvas). Removed
+         on Flutter's first frame together with the loading screen. -->
+    <main id="seo-content" class="visually-hidden">
+      <h1>Chính sách quyền riêng tư – Nốkk</h1>
+      <p>Nốkk thu thập dữ liệu gì, dùng để làm gì và quyền của bạn với dữ liệu của mình.</p>
+      <p><a href="/">Nốkk</a></p>
+    </main>
+
+    <!-- Loading screen -->
+    <div id="loading">
+      <!-- Animated particles background -->
+      <div class="particles" id="particles"></div>
+
+      <!-- Logo with glow effect -->
+      <div class="logo-container">
+        <div class="logo-glow"></div>
+        <img src="logo.png" alt="Nốkk Logo" class="logo" />
+      </div>
+
+      <!-- Loading text -->
+      <div class="loading-text">Đang tải Nốkk...</div>
+
+      <!-- Progress bar -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-text" id="progress-text">0%</div>
+
+      <!-- Shown instead of silently dropping the splash when loading fails
+           or stalls, so users don't end up on a blank page. -->
+      <div class="load-error" id="load-error" role="alert" hidden>
+        <div>
+          Nốkk tải lâu hơn bình thường. Hãy kiểm tra kết nối mạng và thử lại.<br />
+          <span lang="en">Nốkk is taking longer than usual to load. Check your connection and try again.</span>
+        </div>
+        <button type="button" id="load-retry">Tải lại / Reload</button>
+      </div>
+    </div>
+
+    <!-- Flutter Bootstrap -->
+    <script src="flutter_bootstrap.js" async onerror="window.__nokkBootstrapFailed = true; window.__nokkLoadFailed && window.__nokkLoadFailed()"></script>
+
+    <!-- Enhanced loading screen control with progress tracking -->
+    <script>
+      // Create animated particles
+      function createParticles() {
+        const particlesContainer = document.getElementById("particles");
+        const particleCount = 12;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+
+          // Random position
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.top = Math.random() * 100 + "%";
+
+          // Random animation delay and duration
+          particle.style.animationDelay = Math.random() * 3 + "s";
+          particle.style.animationDuration = Math.random() * 2 + 2 + "s";
+
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      // Initialize particles
+      createParticles();
+
+      // Progress tracking
+      let progress = 0;
+      const progressBar = document.getElementById("progress-bar");
+      const progressText = document.getElementById("progress-text");
+
+      // Simulate loading progress
+      const progressInterval = setInterval(() => {
+        if (progress < 90) {
+          // Increment progress with variable speed (faster at start, slower near end)
+          const increment = progress < 30 ? 3 : progress < 60 ? 2 : 1;
+          progress = Math.min(progress + increment, 90);
+          updateProgress(progress);
+        }
+      }, 100);
+
+      function updateProgress(value) {
+        progressBar.style.width = value + "%";
+        progressText.textContent = Math.round(value) + "%";
+      }
+
+      let firstFrameRendered = false;
+
+      // Show a visible error + reload button instead of a blank page.
+      function showLoadError() {
+        if (firstFrameRendered) return;
+        clearInterval(progressInterval);
+        const errorBox = document.getElementById("load-error");
+        if (errorBox) errorBox.hidden = false;
+        const progressContainer = document.querySelector(".progress-container");
+        if (progressContainer) progressContainer.style.display = "none";
+        if (progressText) progressText.style.display = "none";
+      }
+      window.__nokkLoadFailed = showLoadError;
+      if (window.__nokkBootstrapFailed) showLoadError();
+      document.getElementById("load-retry").addEventListener("click", function () {
+        window.location.reload();
+      });
+
+      // The file's own description and canonical link (scripts/web_routes.dart)
+      // stay until the app writes its head tags (the `seo` package marks them
+      // flt-seo): a crawler that looks in between still finds them. Once the
+      // app writes, its tags are the page's (a route that isn't indexed gets
+      // noindex and no canonical), so the file's go.
+      new MutationObserver(function (_, observer) {
+        if (!document.head.querySelector("[flt-seo]")) return;
+        document.head
+          .querySelectorAll(
+            'meta[name="description"]:not([flt-seo]), link[rel="canonical"]:not([flt-seo])'
+          )
+          .forEach(function (tag) {
+            tag.remove();
+          });
+        observer.disconnect();
+      }).observe(document.head, { childList: true });
+
+      // Remove loading screen when Flutter is ready
+      window.addEventListener("flutter-first-frame", function () {
+        firstFrameRendered = true;
+        clearInterval(progressInterval);
+
+        // The canvas now owns the page; drop the static SEO copy so it isn't
+        // read twice by screen readers.
+        const seo = document.getElementById("seo-content");
+        if (seo) seo.remove();
+
+        // Complete the progress bar
+        updateProgress(100);
+
+        // Wait a moment to show 100% before fading out
+        setTimeout(() => {
+          const loading = document.getElementById("loading");
+          const flutterView = document.querySelector("flutter-view");
+
+          if (loading) {
+            loading.classList.add("fade-out");
+            setTimeout(() => {
+              loading.remove();
+            }, 500);
+          }
+
+          if (flutterView) {
+            flutterView.classList.add("loaded");
+          }
+        }, 300);
+      });
+
+      // Fallback if Flutter is slow (e.g. large bundle on 3G). The progress
+      // bar above is simulated, so after 20s we stop pretending: if Flutter
+      // has mounted its view, reveal it; otherwise keep the splash and show
+      // a visible error with a reload button rather than a blank page.
+      setTimeout(() => {
+        if (firstFrameRendered) return;
+        const loading = document.getElementById("loading");
+        const flutterView = document.querySelector("flutter-view");
+        if (!flutterView) {
+          console.warn("Nốkk: Flutter did not start within 20s");
+          showLoadError();
+          return;
+        }
+        if (loading && !loading.classList.contains("fade-out")) {
+          console.warn("Loading screen timeout - revealing Flutter view after 20 seconds");
+          clearInterval(progressInterval);
+          updateProgress(100);
+          loading.classList.add("fade-out");
+          setTimeout(() => loading.remove(), 500);
+          flutterView.classList.add("loaded");
+        }
+      }, 20000);
+    </script>
+  </body>
+</html>
