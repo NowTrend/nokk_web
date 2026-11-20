@@ -381,6 +381,32 @@
         }
       }
     </style>
+    <!-- Splash colour for a player who picked another look. A new player (no
+         saved look, onboarding not done) follows the system like the app does;
+         a returning one with no key keeps the Neon splash. shared_preferences
+         (web) stores the value as JSON. Known limit: this can't tell a build
+         with the theme switcher off (NOKK_THEME_SWITCHER=false, always Neon),
+         so a new player there still gets the system splash colour. -->
+    <script>
+      (function () {
+        try {
+          var v = JSON.parse(localStorage.getItem("flutter.nokk_appearance"));
+          if (v === null &&
+              JSON.parse(localStorage.getItem("flutter.nokk_onboarding_completed")) !== true) {
+            v = "system";
+          }
+          var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var c = v === "night" || (v === "system" && dark) ? "#121014"
+                : v === "pop" || v === "system" ? "#FFF5E8" : null;
+          if (!c) return;
+          var st = document.createElement("style");
+          st.textContent = "body,#loading{background:" + c + " !important}";
+          document.head.appendChild(st);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", c);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <noscript>
